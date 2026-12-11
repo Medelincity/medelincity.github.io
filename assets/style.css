@@ -1329,15 +1329,20 @@ main h1.wort-lang { max-width: none; }
   .seite-start .kopf-transparent.gescrollt.oben .urlaubsleiste .ul-tel { background: rgba(255, 255, 255, .82); }
   .seite-start .kopf-transparent.gescrollt.oben .marke-dunkel { filter: drop-shadow(0 0 2px rgba(255, 255, 255, .95)) drop-shadow(0 0 8px rgba(255, 253, 247, .9)); }
 
-  .seite-start .buehne { position: relative; display: flex; align-items: flex-end; margin-top: calc(-1 * var(--kopf-start, 0px)); padding-top: 0;
-    min-height: max(100svh, calc(var(--kopf-start, 0px) + 24rem)); background: #fbf8f3; overflow: hidden; }
-  .seite-start .buehne img { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; margin: 0; object-fit: cover; object-position: 58% 60%;
-    -webkit-mask-image: linear-gradient(180deg, #000 0, #000 calc(100% - 90px), rgba(0,0,0,.6) calc(100% - 50px), rgba(0,0,0,.2) calc(100% - 20px), transparent 100%);
-    mask-image: linear-gradient(180deg, #000 0, #000 calc(100% - 90px), rgba(0,0,0,.6) calc(100% - 50px), rgba(0,0,0,.2) calc(100% - 20px), transparent 100%); }
-  .seite-start .buehne::after { display: block; content: ""; position: absolute; inset: 0; height: auto; pointer-events: none; -webkit-mask-image: none; mask-image: none;
-    background: linear-gradient(180deg, rgba(247, 237, 226, 0) 0, rgba(247, 237, 226, 0) 55%, rgba(247, 237, 226, .18) 70%, rgba(247, 237, 226, .38) 85%, rgba(247, 237, 226, .5) 100%); }
+  .seite-start .buehne { position: relative; display: block; margin-top: calc(-1 * var(--kopf-start, 0px));
+    min-height: 0; padding-top: calc(var(--kopf-start, 0px) - 6.5rem + min(84vw, 30rem) - 4.2rem); background: #fbf8f3; overflow: hidden; }
+  .seite-start .buehne img { position: absolute; left: 0; right: 0; bottom: auto; top: calc(var(--kopf-start, 0px) - 6.5rem); width: 100%; height: min(84vw, 30rem); aspect-ratio: auto; margin: 0; transform: none; object-fit: cover; object-position: 50% 82%;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, rgba(0,0,0,.45) 1.6rem, rgba(0,0,0,.85) 3.4rem, #000 5rem, #000 calc(100% - 5rem), rgba(0,0,0,.65) calc(100% - 3rem), rgba(0,0,0,.25) calc(100% - 1.2rem), transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0, rgba(0,0,0,.45) 1.6rem, rgba(0,0,0,.85) 3.4rem, #000 5rem, #000 calc(100% - 5rem), rgba(0,0,0,.65) calc(100% - 3rem), rgba(0,0,0,.25) calc(100% - 1.2rem), transparent 100%); }
+  .seite-start .buehne::after { display: none; }
   .seite-start .buehne-text { position: relative; z-index: 1; margin: 0; padding-top: 0; padding-bottom: calc(var(--ueberlapp) + 2.2rem); }
-  .seite-start .buehne-text::before { display: none; }
+  .seite-start .buehne-text::before { display: block; content: ""; position: absolute; z-index: -1; left: -10%; right: -10%; top: -1.5rem; bottom: calc(var(--ueberlapp) + .5rem); width: auto; height: auto; pointer-events: none; filter: blur(18px);
+    background: radial-gradient(ellipse 75% 70% at 40% 55%, rgba(251, 248, 243, .72) 0%, rgba(251, 248, 243, .5) 55%, rgba(251, 248, 243, 0) 100%); }
+  .seite-start .buehne .unterzeile .uz-arzt { color: #3b2a1c; font-weight: 600; }
+  .seite-start .buehne .unterzeile .uz-ort { color: #6b4a10; font-weight: 600; }
+  .seite-start .kopf-transparent.gescrollt.oben .marke { position: relative; isolation: isolate; }
+  .seite-start .kopf-transparent.gescrollt.oben .marke::before { content: ""; position: absolute; z-index: -1; left: -1.4rem; right: -1.4rem; top: -1rem; bottom: -1rem; pointer-events: none; filter: blur(10px);
+    background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(251, 248, 243, .92) 0%, rgba(251, 248, 243, .7) 55%, rgba(251, 248, 243, 0) 100%); }
   .seite-start .buehne h1 { text-shadow: 0 0 2px rgba(251, 248, 243, .9), 0 0 12px rgba(251, 248, 243, .8), 0 0 26px rgba(251, 248, 243, .6); }
   .seite-start .buehne .unterzeile span { text-shadow: 0 0 2px rgba(251, 248, 243, .9), 0 0 10px rgba(251, 248, 243, .8); }
 }
