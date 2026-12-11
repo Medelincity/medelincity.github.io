@@ -23,6 +23,14 @@
     pruefen();
   }
 
+  // Startseite Handy: Höhe der Kopfzeile, damit das Foto dahinter beginnt
+  if (kopf && document.body.classList.contains("seite-start")) {
+    var messen = function () { if (!kopf.classList.contains("ul-kompakt")) document.documentElement.style.setProperty("--kopf-start", kopf.offsetHeight + "px"); };
+    messen(); requestAnimationFrame(messen);
+    window.addEventListener("load", messen);
+    window.addEventListener("resize", messen);
+  }
+
   // Reguläre Sprechzeiten (0 = Sonntag). Feiertage und Urlaub sind hier nicht berücksichtigt.
   var ZEITEN = {
     1: [["08:00", "12:00"], ["15:00", "17:30"]],
