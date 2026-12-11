@@ -18,7 +18,9 @@
 
   // Startseite: Kopfzeile wird beim Scrollen hell
   if (kopf && kopf.classList.contains("kopf-transparent")) {
-    var pruefen = function () { kopf.classList.toggle("gescrollt", window.scrollY > 40); };
+    var handy = window.matchMedia("(max-width: 760px)");
+    var pruefen = function () { kopf.classList.toggle("gescrollt", window.scrollY > 40 || handy.matches); };
+    if (handy.addEventListener) handy.addEventListener("change", pruefen);
     window.addEventListener("scroll", pruefen, { passive: true });
     pruefen();
   }
