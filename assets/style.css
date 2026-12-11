@@ -1284,3 +1284,25 @@ main h1.wort-lang { max-width: none; }
 @media (min-width: 1280px) { .infoband strong { font-size: 1.4rem; } }
 @media (min-width: 901px) and (max-width: 1279px) { .infoband strong { font-size: 1.25rem; } }
 /* DESKTOP-GLEICH-ENDE */
+/* MENUE-HANDY-START: aufgeklapptes Menü auf Handy/Tablet ruhiger und edler */
+@media (max-width: 1180px) {
+  #hauptmenue { padding: 1.1rem var(--rand) 3rem; background: #fbf8f3; }
+  #hauptmenue ul { border-top: 1px solid rgba(184, 134, 46, .28); }
+  #hauptmenue a, .seite-start .kopf-transparent #hauptmenue a, .seite-start .kopf-transparent.gescrollt #hauptmenue a {
+    position: relative; display: flex; align-items: center; justify-content: space-between;
+    font-family: var(--serif); font-size: 1.55rem; font-weight: 400; letter-spacing: .005em; color: #2e3831;
+    padding: 1rem .2rem 1rem 1.1rem; border: 0; border-bottom: 1px solid rgba(184, 134, 46, .22);
+    border-radius: 0; background: none; box-shadow: none; transition: background .2s, color .2s; }
+  #hauptmenue a::after { content: ""; width: .5rem; height: .5rem; border-top: 1.5px solid #b8862e; border-right: 1.5px solid #b8862e;
+    transform: rotate(45deg); margin-right: .4rem; opacity: .7; flex: none; }
+  #hauptmenue a:active, #hauptmenue a:hover { background: rgba(247, 237, 226, .7); }
+  #hauptmenue a[aria-current="page"], .seite-start .kopf-transparent #hauptmenue a[aria-current="page"],
+  .seite-start .kopf-transparent.gescrollt #hauptmenue a[aria-current="page"] {
+    color: #86621f; background: linear-gradient(90deg, rgba(247, 237, 226, .95), rgba(247, 237, 226, 0)); box-shadow: none; }
+  #hauptmenue a[aria-current="page"]::before { content: ""; position: absolute; left: 0; top: .9rem; bottom: .9rem; width: 3px; border-radius: 2px; background: #b8862e; }
+  #hauptmenue a[aria-current="page"]::after { opacity: 1; }
+  #hauptmenue a[aria-current="page"], #hauptmenue a:hover { border-bottom-color: rgba(184, 134, 46, .22) !important; }
+  #hauptmenue a:focus:not(:focus-visible) { outline: none; }
+  #hauptmenue a:focus-visible { outline: 2px solid #b8862e; outline-offset: -2px; }
+}
+/* MENUE-HANDY-ENDE */
