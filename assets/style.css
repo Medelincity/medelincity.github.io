@@ -1330,7 +1330,7 @@ main h1.wort-lang { max-width: none; }
   .seite-start .kopf-transparent.gescrollt.oben .marke-dunkel { filter: drop-shadow(0 0 2px rgba(255, 255, 255, .95)) drop-shadow(0 0 8px rgba(255, 253, 247, .9)); }
 
   .seite-start .buehne { position: relative; display: block; margin-top: calc(-1 * var(--kopf-start, 0px));
-    min-height: 0; padding-top: calc(var(--kopf-start, 0px) - 6.5rem + min(84vw, 30rem) - 4.2rem); background: #fbf8f3; overflow: hidden; }
+    min-height: calc(100svh + var(--ueberlapp, 0px) + .5rem); padding-top: calc(var(--kopf-start, 0px) - 6.5rem + min(84vw, 30rem) - 4.2rem); background: #fbf8f3; overflow: hidden; }
   .seite-start .buehne img { position: absolute; left: 0; right: 0; bottom: auto; top: calc(var(--kopf-start, 0px) - 6.5rem); width: 100%; height: min(84vw, 30rem); aspect-ratio: auto; margin: 0; transform: none; object-fit: cover; object-position: 50% 82%;
     -webkit-mask-image: linear-gradient(180deg, transparent 0, rgba(0,0,0,.45) 1.6rem, rgba(0,0,0,.85) 3.4rem, #000 5rem, #000 calc(100% - 5rem), rgba(0,0,0,.65) calc(100% - 3rem), rgba(0,0,0,.25) calc(100% - 1.2rem), transparent 100%);
     mask-image: linear-gradient(180deg, transparent 0, rgba(0,0,0,.45) 1.6rem, rgba(0,0,0,.85) 3.4rem, #000 5rem, #000 calc(100% - 5rem), rgba(0,0,0,.65) calc(100% - 3rem), rgba(0,0,0,.25) calc(100% - 1.2rem), transparent 100%); }
