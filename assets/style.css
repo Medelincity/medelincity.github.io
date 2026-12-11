@@ -1269,6 +1269,13 @@ main h1.wort-lang { max-width: none; }
   .menu-knopf { gap: .4rem; padding-right: 0; }
 }
 .ul-br { display: none; }
+/* Startseite Handy: kompakter, damit Überschrift und Adresse im ersten Bild sichtbar sind */
+@media (max-width: 767px) {
+  .seite-start .buehne img { aspect-ratio: 2 / 1; height: auto; object-fit: cover; object-position: 50% 62%; }
+  .urlaubsleiste .ul-innen { padding-top: .55rem; padding-bottom: .6rem; row-gap: .45rem; }
+  .urlaubsleiste p span { line-height: 1.3; }
+  .urlaubsleiste p strong { font-size: .94rem; }
+}
 @media (max-width: 767px) { .ul-br { display: inline; } }
 /* HANDY-GLEICH-ENDE */
 /* DESKTOP-GLEICH-START: auf allen Computerbildschirmen gleiches Bild – alles wächst mit der Breite (Bezug MacBook 1512 px) */
