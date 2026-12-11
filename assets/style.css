@@ -599,7 +599,7 @@ div.offen ul { margin-bottom: 0; }
 }
 /* Schmale Handys: Kopfzeile passt auch mit „Schließen“ in die Breite */
 .menu-knopf .menu-text { display: inline-block; min-width: 4.9em; text-align: left; }
-@media (max-width: 420px) {
+@media (max-width: 349px) {
   .kopf-innen { gap: .6rem; }
   .kopf-tel { font-size: .95rem; padding: .55rem .85rem !important; }
   .kopf-tel svg { display: none; }
@@ -911,18 +911,18 @@ h1 { overflow-wrap: break-word; hyphens: manual; }
   .buehne .unterzeile .uz-ort { font-size: .95rem; margin-top: .2em; }
 }
 /* Sehr schmale Handys: Telefon- und Menüknopf schmaler, damit nichts über den Rand ragt */
-@media (max-width: 400px) {
+@media (max-width: 349px) {
   .kopf-innen { gap: .5rem; }
   .kopf-tel { padding-left: .7rem !important; padding-right: .7rem !important; font-size: .88rem !important; margin-left: auto; }
   .menu-knopf { padding-left: .3rem; padding-right: 0; gap: .4rem; margin-left: .2rem; }
   .marke img { max-width: 100px; height: auto; }
 }
 @media (max-width: 340px) { .menu-knopf .menu-text { display: none; } .kopf-tel svg { display: none; } }
-@media (max-width: 400px) { .kontaktdaten li { grid-template-columns: 1fr; gap: .1rem; } }
+@media (max-width: 349px) { .kontaktdaten li { grid-template-columns: 1fr; gap: .1rem; } }
 /* Lange Wörter und Adressen umbrechen statt über den Rand zu ragen */
 main p, main li, main dd, main td, main a { overflow-wrap: break-word; }
 main .rechtstext a, main p a { overflow-wrap: anywhere; }
-@media (max-width: 400px) { .karte { min-width: 0; } }
+@media (max-width: 349px) { .karte { min-width: 0; } }
 main h1, main h2, main h3 { overflow-wrap: break-word; hyphens: manual; -webkit-hyphens: manual; }
 
 /* Überschriften im Startbild nie trennen; Name in derselben Cremefarbe wie die Überschrift */
@@ -1253,3 +1253,34 @@ main h1.wort-lang { max-width: none; }
 .kopf-tel svg { color: #7a5718; }
 .kopf-tel:hover, .seite-start .kopf-transparent .kopf-tel:hover { background: linear-gradient(180deg, #f3e3c2 0%, #e6c995 100%); }
 /* TEL-KNOPF-CHAMPAGNER-ENDE */
+
+/* HANDY-GLEICH-START: auf allen Handys gleiches Bild – Schrift und Abstände wachsen mit der Bildschirmbreite (Bezug iPhone 390 px) */
+@media (max-width: 767px) {
+  html { font-size: clamp(14.6px, 4.1026vw, 17.6px); }
+  .infoband [data-status] .status-trenner { display: none; }
+  .infoband [data-status] .status-zusatz { display: block; }
+  .ul-icon { width: 1.875rem; height: 1.875rem; }
+  .urlaubsleiste p { flex-basis: calc(100% - 2.75rem); }
+  .ul-tel { margin-left: 2.625rem; }
+  .ul-tel svg, .kopf-tel svg { width: 1rem; height: 1rem; }
+  .marke img, .marke img.marke-dunkel { width: 7.375rem; max-width: none; }
+  .kopf-innen { gap: .6rem; }
+  .kopf-tel { margin-left: auto; font-size: .9rem; padding: .55rem .8rem !important; gap: .4rem; }
+  .menu-knopf { gap: .4rem; padding-right: 0; }
+}
+.ul-br { display: none; }
+@media (max-width: 767px) { .ul-br { display: inline; } }
+/* HANDY-GLEICH-ENDE */
+/* DESKTOP-GLEICH-START: auf allen Computerbildschirmen gleiches Bild – alles wächst mit der Breite (Bezug MacBook 1512 px) */
+@media (min-width: 1280px) {
+  html { font-size: clamp(15px, 1.0582vw, 30px); }
+  :root { --breite: 77.5rem; }
+  .marke img, .marke img.marke-dunkel { width: 8.5rem; max-width: none; }
+  .seite-start #hauptmenue a { padding-left: .38rem; padding-right: .38rem; }
+  .seite-start #hauptmenue ul { gap: 0; }
+  body:not(.seite-start) #hauptmenue a { padding-left: .5rem; padding-right: .5rem; }
+  body:not(.seite-start) #hauptmenue ul { gap: .1rem; }
+}
+@media (min-width: 1280px) { .infoband strong { font-size: 1.4rem; } }
+@media (min-width: 901px) and (max-width: 1279px) { .infoband strong { font-size: 1.25rem; } }
+/* DESKTOP-GLEICH-ENDE */

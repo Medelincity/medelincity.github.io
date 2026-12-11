@@ -69,12 +69,19 @@
   var el = document.querySelector("[data-status]");
   if (!el) return;
   var text = el.querySelector(".text");
+  function setze(a, b) {
+    text.textContent = "";
+    var s1 = document.createElement("span"); s1.textContent = a;
+    var s2 = document.createElement("span"); s2.className = "status-trenner"; s2.textContent = " · ";
+    var s3 = document.createElement("span"); s3.className = "status-zusatz"; s3.textContent = b;
+    text.appendChild(s1); text.appendChild(s2); text.appendChild(s3);
+  }
   // Während des Praxisurlaubs: Hinweis statt regulärer Zeiten
   var tagHeute = new Date(); tagHeute.setHours(0, 0, 0, 0);
   var urlaub = Array.prototype.some.call(document.querySelectorAll(".urlaubsleiste"), function (u) {
     return tagHeute >= new Date(u.dataset.von + "T00:00:00") && tagHeute <= new Date(u.dataset.bis + "T00:00:00");
   });
-  if (urlaub) { el.setAttribute("data-zustand", "zu"); text.textContent = "Praxisurlaub · Vertretung siehe oben"; return; }
+  if (urlaub) { el.setAttribute("data-zustand", "zu"); setze("Praxisurlaub", "Vertretung siehe oben"); return; }
   var heute = ZEITEN[jetzt.tag] || [];
   for (var i = 0; i < heute.length; i++) {
     var von = inMin(heute[i][0]), bis = inMin(heute[i][1]);
@@ -85,7 +92,7 @@
     }
     if (jetzt.min < von) {
       el.setAttribute("data-zustand", "zu");
-      text.textContent = "Geschlossen · heute\u00a0ab\u00a0" + kurz(heute[i][0]) + "\u00a0Uhr";
+      setze("Geschlossen", "heute\u00a0ab\u00a0" + kurz(heute[i][0]) + "\u00a0Uhr");
       return;
     }
   }
@@ -93,7 +100,7 @@
     var t = (jetzt.tag + d) % 7;
     if (ZEITEN[t]) {
       el.setAttribute("data-zustand", "zu");
-      text.textContent = "Geschlossen · " + (d === 1 ? "morgen" : TAGE[t]) + "\u00a0ab\u00a0" + kurz(ZEITEN[t][0][0]) + "\u00a0Uhr";
+      setze("Geschlossen", (d === 1 ? "morgen" : TAGE[t]) + "\u00a0ab\u00a0" + kurz(ZEITEN[t][0][0]) + "\u00a0Uhr");
       return;
     }
   }
