@@ -1313,17 +1313,30 @@ main h1.wort-lang { max-width: none; }
 }
 /* MENUE-HANDY-ENDE */
 
-/* HANDY-BUEHNE-GLAS START: Foto hinter den Leisten (wie Desktop), Schrift unten auf dem Foto */
+/* HANDY-BUEHNE-GLAS START: Handy wie Desktop – Leisten durchsichtig auf dem Foto, Foto füllt den ersten Bildschirm, Schrift unten auf dem Foto */
 @media (max-width: 767px) {
-  .seite-start .kopf-transparent.gescrollt.oben { background: transparent; border-color: transparent; box-shadow: none; }
-  .seite-start .kopf-transparent.gescrollt.oben .urlaubsleiste { background: rgba(255, 255, 255, .62); -webkit-backdrop-filter: blur(12px) saturate(1.1); backdrop-filter: blur(12px) saturate(1.1); box-shadow: none; }
-  .seite-start .kopf-transparent.gescrollt.oben .servicezeile { background: rgba(247, 237, 226, .55); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-color: rgba(184, 134, 46, .18); }
-  .seite-start .kopf-transparent.gescrollt.oben .kopf-innen { background: rgba(251, 248, 243, .66); -webkit-backdrop-filter: blur(10px) saturate(1.1); backdrop-filter: blur(10px) saturate(1.1); box-shadow: 0 10px 22px -18px rgba(60, 45, 25, .35); }
-  .seite-start .buehne { position: relative; margin-top: calc(-1 * var(--kopf-start, 0px)); padding-top: calc(var(--kopf-start, 0px) + 11rem); background: #f7ede2; overflow: hidden; }
-  .seite-start .buehne img { position: absolute; top: 0; left: 0; right: 0; bottom: auto; width: 100%; height: calc(var(--kopf-start, 0px) + 16.5rem); aspect-ratio: auto; object-fit: cover; object-position: 60% 100%; -webkit-mask-image: linear-gradient(180deg, #000 0, #000 calc(100% - 7rem), rgba(0,0,0,.85) calc(100% - 5rem), rgba(0,0,0,.55) calc(100% - 3rem), rgba(0,0,0,.2) calc(100% - 1.2rem), transparent 100%); mask-image: linear-gradient(180deg, #000 0, #000 calc(100% - 7rem), rgba(0,0,0,.85) calc(100% - 5rem), rgba(0,0,0,.55) calc(100% - 3rem), rgba(0,0,0,.2) calc(100% - 1.2rem), transparent 100%); margin: 0; }
-  .seite-start .buehne::after { display: block; content: ""; position: absolute; left: 0; right: 0; top: 0; height: calc(var(--kopf-start, 0px) + 16.5rem); pointer-events: none; -webkit-mask-image: none; mask-image: none;
-    background: linear-gradient(180deg, rgba(247, 237, 226, 0) 0, rgba(247, 237, 226, 0) calc(100% - 11rem), rgba(247, 237, 226, .3) calc(100% - 7.5rem), rgba(247, 237, 226, .5) calc(100% - 4rem), rgba(247, 237, 226, .6) 100%); }
-  .seite-start .buehne-text { position: relative; z-index: 1; margin-top: 0; padding-top: 0; }
+  .seite-start .kopf-transparent.gescrollt.oben { background: none; border-color: transparent; box-shadow: none; }
+  .seite-start .kopf-transparent.gescrollt.oben::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: calc(100% + 140px); z-index: -1; pointer-events: none;
+    background: linear-gradient(180deg, rgba(251, 248, 243, .82) 0, rgba(251, 248, 243, .66) 30%, rgba(251, 248, 243, .42) 55%, rgba(251, 248, 243, .2) 75%, rgba(251, 248, 243, .06) 90%, rgba(251, 248, 243, 0) 100%); }
+  .seite-start .kopf-transparent.gescrollt.oben .urlaubsleiste,
+  .seite-start .kopf-transparent.gescrollt.oben .servicezeile,
+  .seite-start .kopf-transparent.gescrollt.oben .kopf-innen { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; border: 0; }
+  .seite-start .kopf-transparent.gescrollt.oben .servicezeile a { color: #232924; font-weight: 600;
+    text-shadow: 0 0 1px #fff, 0 0 3px #fff, 0 0 6px #fff, 0 0 12px rgba(255, 253, 247, 1), 0 0 20px rgba(255, 251, 242, .9); }
+  .seite-start .kopf-transparent.gescrollt.oben .servicezeile a.sv-haupt { color: #6e4e12; }
+  .seite-start .kopf-transparent.gescrollt.oben .urlaubsleiste p,
+  .seite-start .kopf-transparent.gescrollt.oben .menu-knopf { text-shadow: 0 0 2px #fff, 0 0 6px #fff, 0 0 14px rgba(255, 251, 242, .9); }
+  .seite-start .kopf-transparent.gescrollt.oben .urlaubsleiste .ul-tel { background: rgba(255, 255, 255, .82); }
+  .seite-start .kopf-transparent.gescrollt.oben .marke-dunkel { filter: drop-shadow(0 0 2px rgba(255, 255, 255, .95)) drop-shadow(0 0 8px rgba(255, 253, 247, .9)); }
+
+  .seite-start .buehne { position: relative; display: flex; align-items: flex-end; margin-top: calc(-1 * var(--kopf-start, 0px)); padding-top: 0;
+    min-height: max(100svh, calc(var(--kopf-start, 0px) + 24rem)); background: #fbf8f3; overflow: hidden; }
+  .seite-start .buehne img { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; margin: 0; object-fit: cover; object-position: 58% 60%;
+    -webkit-mask-image: linear-gradient(180deg, #000 0, #000 calc(100% - 90px), rgba(0,0,0,.6) calc(100% - 50px), rgba(0,0,0,.2) calc(100% - 20px), transparent 100%);
+    mask-image: linear-gradient(180deg, #000 0, #000 calc(100% - 90px), rgba(0,0,0,.6) calc(100% - 50px), rgba(0,0,0,.2) calc(100% - 20px), transparent 100%); }
+  .seite-start .buehne::after { display: block; content: ""; position: absolute; inset: 0; height: auto; pointer-events: none; -webkit-mask-image: none; mask-image: none;
+    background: linear-gradient(180deg, rgba(247, 237, 226, 0) 0, rgba(247, 237, 226, 0) 48%, rgba(247, 237, 226, .35) 66%, rgba(247, 237, 226, .6) 82%, rgba(247, 237, 226, .7) 100%); }
+  .seite-start .buehne-text { position: relative; z-index: 1; margin: 0; padding-top: 0; padding-bottom: calc(var(--ueberlapp) + 2.2rem); }
   .seite-start .buehne-text::before { display: none; }
   .seite-start .buehne h1 { text-shadow: 0 0 2px rgba(251, 248, 243, .9), 0 0 12px rgba(251, 248, 243, .8), 0 0 26px rgba(251, 248, 243, .6); }
   .seite-start .buehne .unterzeile span { text-shadow: 0 0 2px rgba(251, 248, 243, .9), 0 0 10px rgba(251, 248, 243, .8); }
