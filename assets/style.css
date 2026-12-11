@@ -893,3 +893,34 @@ h1 { overflow-wrap: break-word; hyphens: manual; }
 @supports (height: 1svh) {
   @media (max-width: 899px) { .buehne { min-height: min(92svh, 900px); } }
 }
+
+/* Handy: Urlaubsfeld kompakter */
+@media (max-width: 760px) {
+  .ul-innen { padding: .55rem var(--rand) .6rem; gap: .45rem .8rem; }
+  .ul-icon { display: none; }
+  .urlaubsleiste p { flex-basis: 100%; }
+  .urlaubsleiste p strong { font-size: 1.02rem; line-height: 1.25; }
+  .urlaubsleiste p span { font-size: .86rem; line-height: 1.35; margin-top: .15rem; }
+  .ul-tel { margin-left: 0; font-size: .84rem; padding: .32rem .8rem; gap: .4rem; }
+  .ul-tel svg { width: 14px; height: 14px; }
+}
+/* Handy: Startbild – Überschrift kleiner, damit das Foto zur Geltung kommt */
+@media (max-width: 760px) {
+  .seite-start .buehne h1 { font-size: 2.05rem; line-height: 1.12; margin-bottom: .55rem; }
+  .buehne .unterzeile .uz-arzt { font-size: 1.12rem; }
+  .buehne .unterzeile .uz-ort { font-size: .95rem; margin-top: .2em; }
+}
+/* Sehr schmale Handys: Telefon- und Menüknopf schmaler, damit nichts über den Rand ragt */
+@media (max-width: 400px) {
+  .kopf-innen { gap: .5rem; }
+  .kopf-tel { padding-left: .7rem !important; padding-right: .7rem !important; font-size: .88rem !important; margin-left: auto; }
+  .menu-knopf { padding-left: .3rem; padding-right: 0; gap: .4rem; margin-left: .2rem; }
+  .marke img { max-width: 100px; height: auto; }
+}
+@media (max-width: 340px) { .menu-knopf .menu-text { display: none; } .kopf-tel svg { display: none; } }
+@media (max-width: 400px) { .kontaktdaten li { grid-template-columns: 1fr; gap: .1rem; } }
+/* Lange Wörter und Adressen umbrechen statt über den Rand zu ragen */
+main p, main li, main dd, main td, main a { overflow-wrap: break-word; }
+main .rechtstext a, main p a { overflow-wrap: anywhere; }
+@media (max-width: 400px) { .karte { min-width: 0; } }
+main h1, main h2, main h3 { overflow-wrap: break-word; hyphens: auto; -webkit-hyphens: auto; }
