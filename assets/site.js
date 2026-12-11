@@ -18,8 +18,17 @@
 
   // Startseite: Kopfzeile wird beim Scrollen hell
   if (kopf && kopf.classList.contains("kopf-transparent")) {
-    var pruefen = function () { kopf.classList.add("gescrollt"); kopf.classList.toggle("oben", window.scrollY <= 40); };
-    window.addEventListener("scroll", pruefen, { passive: true });
+    // Am Handy bleibt die Kopfzeile durchsichtig, solange das Foto dahinter liegt
+    var bild = document.querySelector(".seite-start .buehne img");
+    var schmal = window.matchMedia("(max-width: 767px)");
+    var pruefen = function () {
+      kopf.classList.add("gescrollt");
+      var oben = window.scrollY <= 40;
+      if (schmal.matches && bild) oben = bild.getBoundingClientRect().bottom - 64 > kopf.getBoundingClientRect().bottom;
+      kopf.classList.toggle("oben", oben);
+    };
+    window.addEventListener("scroll", function () { pruefen(); requestAnimationFrame(pruefen); }, { passive: true });
+    window.addEventListener("resize", pruefen);
     pruefen();
   }
 
