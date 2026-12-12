@@ -1349,3 +1349,8 @@ main h1.wort-lang { max-width: none; }
   .seite-start .buehne .unterzeile span { text-shadow: 0 0 2px rgba(251, 248, 243, .9), 0 0 10px rgba(251, 248, 243, .8); }
 }
 /* HANDY-BUEHNE-GLAS ENDE */
+
+/* KARTEN-MEHR: Hinweis auf weitere Leistungen unter den Karten der Startseite */
+.karten-mehr { margin: 1.6rem 0 0; color: #4a544d; line-height: 1.6; }
+.karten-mehr a:not(.weiter) { color: #6b4a10; text-decoration: underline; text-decoration-color: rgba(184, 134, 46, .5); text-underline-offset: .2em; }
+.karten-mehr .weiter { margin-left: .4rem; white-space: nowrap; }
