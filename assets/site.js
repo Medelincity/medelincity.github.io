@@ -24,7 +24,13 @@
     var pruefen = function () {
       kopf.classList.add("gescrollt");
       var oben = window.scrollY <= 40;
-      if (schmal.matches && bild) oben = bild.getBoundingClientRect().bottom - 64 > kopf.getBoundingClientRect().bottom;
+      if (schmal.matches && bild) {
+        // Handy: kein harter Wechsel, die Kopfzeile wird beim Scrollen sanft beige
+        var rest = bild.getBoundingClientRect().bottom - kopf.getBoundingClientRect().bottom;
+        var deck = Math.min(1, Math.max(0, (140 - rest) / 120));
+        kopf.style.setProperty("--deck", deck.toFixed(3));
+        oben = true;
+      }
       kopf.classList.toggle("oben", oben);
     };
     window.addEventListener("scroll", function () { pruefen(); requestAnimationFrame(pruefen); }, { passive: true });

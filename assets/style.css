@@ -1331,6 +1331,8 @@ main h1.wort-lang { max-width: none; }
 
   .seite-start .kopf-transparent { position: fixed; top: 0; left: 0; right: 0; }
   .seite-start .kopf-transparent.menue-offen.oben::after { background: #fbf8f3; height: 100%; }
+  .seite-start .kopf-transparent::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: #fbf8f3; opacity: var(--deck, 0); box-shadow: 0 6px 18px -12px rgba(60, 45, 25, calc(var(--deck, 0) * .35)); }
+  .seite-start .kopf-transparent.gescrollt.oben::after { opacity: calc(1 - var(--deck, 0)); }
   .seite-start .buehne { position: relative; display: block; margin-top: 0;
     min-height: calc(100svh + var(--ueberlapp, 0px) + .5rem); padding-top: calc(var(--kopf-start, 0px) - 6.5rem + min(84vw, 30rem) - 4.2rem); background: #fbf8f3; overflow: hidden; }
   .seite-start .buehne img { position: absolute; left: 0; right: 0; bottom: auto; top: calc(var(--kopf-start, 0px) - 6.5rem); width: 100%; height: min(84vw, 30rem); aspect-ratio: auto; margin: 0; transform: none; object-fit: cover; object-position: 50% 82%;
