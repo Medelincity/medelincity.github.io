@@ -1349,6 +1349,3 @@ main h1.wort-lang { max-width: none; }
   .seite-start .buehne .unterzeile span { text-shadow: 0 0 2px rgba(251, 248, 243, .9), 0 0 10px rgba(251, 248, 243, .8); }
 }
 /* HANDY-BUEHNE-GLAS ENDE */
-
-/* TEST-OHNE-URLAUB: nur zum Ansehen, wieder entfernen */
-.urlaubsleiste { display: none !important; }
